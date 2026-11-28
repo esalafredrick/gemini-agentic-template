@@ -1,0 +1,16 @@
+﻿name: Staging Migration & Load Gate
+
+on:
+  push:
+    branches: [staging]
+
+jobs:
+  staging-checks:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v7
+      - name: Database migration dry-run (configure per project)
+        run: echo "Configure Prisma/Drizzle migration dry-run + rollback check here."
+      - name: k6 load test (configure per project)
+        run: echo "Configure k6 run tests/load/smoke.js against Staging URL here."

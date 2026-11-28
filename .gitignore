@@ -1,0 +1,9 @@
+﻿.env
+.env.*
+!.env.example
+mcp_config.json
+node_modules/
+dist/
+docs/project-tracker.xlsx
+.DS_Store
+Thumbs.db

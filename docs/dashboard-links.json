@@ -1,0 +1,7 @@
+﻿{
+  "github_repo": "https://github.com/your-org/your-repo",
+  "mantisbt": "",
+  "staging_url": "",
+  "production_url": "",
+  "monitoring_grafana": ""
+}

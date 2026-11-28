@@ -1,0 +1,25 @@
+﻿{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|shell|bash|powershell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$r = git rev-parse --show-toplevel 2>$null; if ($r) { & (Join-Path $r '.agents/hooks/guard-shell.ps1') -Command \\\"$TOOL_INPUT\\\" }\""
+          }
+        ]
+      }
+    ],
+    "PreCommit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$r = git rev-parse --show-toplevel 2>$null; if ($r) { & (Join-Path $r '.agents/hooks/quality-gate.ps1') }\""
+          }
+        ]
+      }
+    ]
+  }
+}

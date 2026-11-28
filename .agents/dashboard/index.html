@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agentic Command Center</title>
+<style>
+  :root { --bg:#0b0f17; --card:#131a26; --border:#232f45; --text:#e6edf7; --muted:#8b9bb4; --accent:#4f8cff; --green:#22c55e; --amber:#f59e0b; --red:#ef4444; }
+  * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; }
+  body { background:var(--bg); color:var(--text); padding:24px; max-width:1360px; margin:0 auto; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px; border-bottom:1px solid var(--border); padding-bottom:16px; }
+  h1 { font-size:22px; font-weight:700; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; }
+  .badge { background:#1c273b; border:1px solid var(--border); padding:4px 10px; border-radius:999px; font-size:12px; color:var(--muted); }
+  .badge strong { color:var(--text); }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+  .links a { background:var(--card); border:1px solid var(--border); color:var(--accent); text-decoration:none; padding:6px 12px; border-radius:6px; font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  .card h2 { font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:10px; }
+  .big { font-size:28px; font-weight:700; margin-bottom:6px; }
+  .bar { height:8px; background:#1e293b; border-radius:4px; overflow:hidden; margin:8px 0; }
+  .bar > div { height:100%; background:var(--accent); transition:width 0.3s; }
+  .sub { font-size:13px; color:var(--muted); }
+  .kanban { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:22px; }
+  .col { background:#0f1520; border:1px solid var(--border); border-radius:10px; padding:12px; min-height:140px; }
+  .col h3 { font-size:13px; margin-bottom:10px; display:flex; justify-content:space-between; color:var(--muted); }
+  .wp { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:10px; margin-bottom:8px; font-size:13px; }
+  .wp .id { font-weight:700; color:var(--accent); }
+  .wp .meta { font-size:11px; color:var(--muted); margin-top:4px; }
+  .pill { display:inline-block; font-size:11px; padding:2px 6px; border-radius:4px; margin-top:4px; background:#1e293b; }
+  .pill.fail { background:#451a1a; color:#fca5a5; }
+  .pill.pass { background:#143322; color:#86efac; }
+  ul { list-style:none; font-size:13px; }
+  li { padding:6px 0; border-bottom:1px solid #1b2436; display:flex; justify-content:space-between; gap:8px; }
+  li:last-child { border:none; }
+  code { color:var(--accent); font-family:Consolas,monospace; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 id="project-name">Agentic Command Center</h1>
+      <div class="sub" id="repo-sub">Loading live workspace state...</div>
+    </div>
+    <div class="badges" id="profile-badges"></div>
+  </header>
+
+  <div class="links" id="quick-links"></div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Project Completion</h2>
+      <div class="big" id="pct-text">0%</div>
+      <div class="bar"><div id="pct-bar" style="width:0%"></div></div>
+      <div class="sub" id="wp-summary">0 Work Packages</div>
+    </div>
+    <div class="card">
+      <h2>Git & Repository</h2>
+      <div class="big" id="git-branch">-</div>
+      <div class="sub" id="git-status">Checking working tree...</div>
+    </div>
+    <div class="card">
+      <h2>Host / Dev VM Storage & RAM</h2>
+      <div class="big" id="disk-text">-</div>
+      <div class="bar"><div id="disk-bar" style="width:0%"></div></div>
+      <div class="sub" id="ram-text">RAM: -</div>
+    </div>
+    <div class="card">
+      <h2>Docker / Local Services</h2>
+      <div class="big" id="docker-count">-</div>
+      <div class="sub" id="docker-sub">Checking Docker daemon...</div>
+    </div>
+  </div>
+
+  <div class="kanban" id="kanban"></div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Recent Git Commits</h2>
+      <ul id="commit-list"></ul>
+    </div>
+    <div class="card">
+      <h2>Open Pull Requests & Containers</h2>
+      <ul id="ops-list"></ul>
+    </div>
+  </div>
+
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLS = ["Not Started", "In Progress", "In QA", "Blocked", "Done"];
+
+async function refresh() {
+  try {
+    const res = await fetch("/api/state");
+    const d = await res.json();
+    const wps = d.tracker.work_packages || [];
+    const avg = wps.length ? Math.round(wps.reduce((a, w) => a + (Number(w.percent_complete) || 0), 0) / wps.length) : 0;
+
+    document.getElementById("project-name").textContent = d.tracker.project || d.repo_name;
+    document.getElementById("repo-sub").textContent = `Workspace: ${d.repo_name} • OS: ${d.system.os} • Auto-refreshes every 5s`;
+    document.getElementById("profile-badges").innerHTML =
+      `<span class="badge">Tier: <strong>${esc(d.profile.tier)}</strong></span>` +
+      `<span class="badge">Deploy: <strong>${esc(d.profile.deployment)}</strong></span>` +
+      `<span class="badge">Teacher: <strong>${esc(d.profile.teacher_mode)}</strong></span>`;
+
+    const linkLabels = { github_repo:"GitHub Repo", mantisbt:"MantisBT QA", staging_url:"Staging", production_url:"Production", monitoring_grafana:"Grafana / Ops" };
+    document.getElementById("quick-links").innerHTML = Object.entries(linkLabels)
+      .filter(([k]) => d.links[k] && !String(d.links[k]).includes("your-org"))
+      .map(([k, label]) => `<a href="${esc(d.links[k])}" target="_blank" rel="noopener">${label} ↗</a>`).join("");
+
+    document.getElementById("pct-text").textContent = `${avg}%`;
+    document.getElementById("pct-bar").style.width = `${avg}%`;
+    document.getElementById("wp-summary").textContent = wps.length
+      ? `${wps.filter(w => w.status === "Done").length} of ${wps.length} Work Packages Done`
+      : "No Work Packages yet — run /start-project and /plan-work";
+
+    document.getElementById("git-branch").textContent = d.git.branch;
+    document.getElementById("git-status").textContent = d.git.dirty_count === 0
+      ? "Working tree clean" : `${d.git.dirty_count} uncommitted file(s)`;
+
+    document.getElementById("disk-text").textContent = `${d.system.disk.free_gb} GB free`;
+    document.getElementById("disk-bar").style.width = `${d.system.disk.percent}%`;
+    document.getElementById("ram-text").textContent = d.system.memory.total_gb
+      ? `RAM: ${d.system.memory.used_gb} / ${d.system.memory.total_gb} GB (${d.system.memory.percent}%)` : "RAM: N/A";
+
+    document.getElementById("docker-count").textContent = d.system.docker_active ? `${d.system.containers.length} running` : "Inactive";
+    document.getElementById("docker-sub").textContent = d.system.docker_active ? "Docker daemon online" : "Docker not running (normal for Tier 0/1)";
+
+    document.getElementById("kanban").innerHTML = COLS.map(col => {
+      const items = wps.filter(w => (w.status || "Not Started") === col);
+      const cards = items.length ? items.map(w => {
+        const qaCls = w.qa_status === "Pass" ? "pass" : (w.qa_status === "Fail" ? "fail" : "");
+        const mantis = (w.mantis_ids || []).length ? ` • Mantis: ${esc(w.mantis_ids.join(", "))}` : "";
+        return `<div class="wp"><div class="id">${esc(w.id)} — ${esc(w.title)}</div>` +
+          `<div class="meta">${esc(w.module)} • ${Number(w.percent_complete)||0}%${mantis}</div>` +
+          `<span class="pill ${qaCls}">QA: ${esc(w.qa_status || "Pending")}</span></div>`;
+      }).join("") : `<div class="sub">Empty</div>`;
+      return `<div class="col"><h3><span>${col}</span><span>${items.length}</span></h3>${cards}</div>`;
+    }).join("");
+
+    document.getElementById("commit-list").innerHTML = (d.git.commits || []).map(c =>
+      `<li><span><code>${esc(c.hash)}</code> ${esc(c.msg)}</span><span class="sub">${esc(c.when)}</span></li>`
+    ).join("") || `<li class="sub">No commits yet</li>`;
+
+    const prRows = (d.git.prs || []).map(p => `<li><span>PR #${esc(p.number)}: ${esc(p.title)}</span><span class="sub">${esc(p.state)}</span></li>`);
+    const dkRows = (d.system.containers || []).map(c => `<li><span>🐳 ${esc(c.name)}</span><span class="sub">${esc(c.status)}</span></li>`);
+    document.getElementById("ops-list").innerHTML = [...prRows, ...dkRows].join("") || `<li class="sub">No open PRs or active containers</li>`;
+  } catch (e) {
+    document.getElementById("repo-sub").textContent = "Waiting for local server...";
+  }
+}
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>
