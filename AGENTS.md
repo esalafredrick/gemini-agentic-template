@@ -41,3 +41,6 @@
 - **TEACHER_MODE:** `ON` (`ON` | `OFF` — adds plain-English Teacher's Notes after major steps)
 - **HUMAN_GATEKEEPER:** `ALWAYS_ON` (pause via `human-liaison` for all purchases, decisions, and phase gates)
 - **PROJECT_MEMORY:** Always read `docs/lessons-learned.md` before coding and append major root causes, quirks, or client preferences after `/build-wp` or `/triage`.
+
+## Codebase Knowledge Graph (Graphify)
+- **GRAPHIFY_MODE:** AUTO (Off on Tier 0; auto-activates on Tier 1 at 30+ source files; On for Tier 2. Configured in `.agents/rules/graphify.md` and `.agents/skills/graphify/SKILL.md`.)
