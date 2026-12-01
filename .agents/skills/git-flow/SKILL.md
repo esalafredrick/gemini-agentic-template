@@ -1,4 +1,4 @@
-﻿---
+---
 name: git-flow
 description: Safe Git & GitHub workflow manager. Handles starting feature/bugfix branches, pulling latest changes, conflict resolution, Conventional Commits, and opening Pull Requests.
 ---

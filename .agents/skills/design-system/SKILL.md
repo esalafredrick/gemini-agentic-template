@@ -1,4 +1,4 @@
-﻿---
+---
 name: design-system
 description: Anti-Slop Design System & Wireframe Architect. Pulls finalized screens and tokens from Google Stitch MCP or Figma MCP (or creates them from scratch), enforces the 19-Point Anti-Slop Ban, and locks docs/02b-design-system.md before any UI code is written.
 ---

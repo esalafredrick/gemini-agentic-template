@@ -1,4 +1,4 @@
-﻿---
+---
 name: sync-tracker
 description: Automated PM Tracker Sync. Updates docs/tracker-state.json with Work Package progress, % completion, dependencies, blockers, QA status, Mantis IDs, and remarks, then regenerates docs/project-tracker.xlsx.
 ---

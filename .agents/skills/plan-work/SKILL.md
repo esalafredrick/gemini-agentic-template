@@ -1,4 +1,4 @@
-﻿---
+---
 name: plan-work
 description: Phase 3 Dependency Analyst & Work Package Planner. Generates docs/05-dependency-graph.md and session-sized docs/06-work-packages.md from approved architecture and requirements.
 ---

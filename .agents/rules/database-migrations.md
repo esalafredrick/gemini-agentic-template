@@ -1,4 +1,4 @@
-﻿---
+---
 trigger: model_decision
 description: Apply when creating, editing, or reviewing database schemas, ORM models, SQL migrations, or data backfills.
 ---

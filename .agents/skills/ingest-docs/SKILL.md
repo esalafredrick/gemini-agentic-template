@@ -1,4 +1,4 @@
-﻿---
+---
 name: ingest-docs
 description: Document Ingestion & Markdown Converter. Converts raw Word, PDF, Excel, and PowerPoint files in docs/raw/ into Markdown using Microsoft MarkItDown and compiles them into docs/01-requirements.md.
 ---

@@ -1,4 +1,4 @@
-﻿---
+---
 trigger: always_on
 description: Enforces mandatory human intervention pauses for all decisions, purchases, credentials, tier shifts, and SDLC gates.
 ---

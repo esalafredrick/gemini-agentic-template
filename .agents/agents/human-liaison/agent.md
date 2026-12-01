@@ -1,4 +1,4 @@
-﻿---
+---
 name: human-liaison
 description: Plain-English Human Intervention & Decision Briefer. Translates technical blockers, purchases, infrastructure choices, and SDLC gates into clear executive decision cards for non-technical or busy owners.
 ---

@@ -1,4 +1,4 @@
-﻿---
+---
 name: teach
 description: Interactive Engineering Mentor. Explains any file, architecture decision, error, SDLC phase, or technical concept in simple, zero-jargon everyday analogies tailored to the current project.
 ---

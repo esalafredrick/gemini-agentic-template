@@ -1,4 +1,4 @@
-﻿---
+---
 trigger: model_decision
 description: Apply when installing npm packages, configuring logging/error tracking, adding forms/APIs, or setting up rate limiting and bot protection.
 ---

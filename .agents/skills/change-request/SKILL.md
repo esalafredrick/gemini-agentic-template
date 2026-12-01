@@ -1,4 +1,4 @@
-﻿---
+---
 name: change-request
 description: Mid-Project Change Request Manager. Logs client change requests, performs cross-blueprint impact analysis, pauses for explicit human approval, updates specs/ADRs/Work Packages/Excel tracker, and queues safe execution.
 ---

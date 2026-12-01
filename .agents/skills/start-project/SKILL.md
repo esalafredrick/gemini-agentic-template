@@ -1,4 +1,4 @@
-﻿---
+---
 name: start-project
 description: Day-0 Auto-Classifier & Project Bootstrapper. Analyzes project scope, automatically selects Tier 0 (Static), Tier 1 (Web/SaaS), or Tier 2 (Enterprise/On-Prem), configures AGENTS.md, and flags required accounts/subscriptions upfront.
 ---

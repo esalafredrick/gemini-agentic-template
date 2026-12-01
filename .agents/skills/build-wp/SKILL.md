@@ -1,4 +1,4 @@
-﻿---
+---
 name: build-wp
 description: Phase 4 Lead Developer. Implements a specific Work Package (WP-XX) from docs/06-work-packages.md, runs verification checks, and triggers the independent code-reviewer subagent.
 ---

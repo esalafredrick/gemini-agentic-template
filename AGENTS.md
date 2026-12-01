@@ -1,4 +1,4 @@
-﻿# Project Context & Architecture Invariants
+# Project Context & Architecture Invariants
 
 ## Project Overview
 - **Name:** [Project Name]
@@ -44,3 +44,6 @@
 
 ## Codebase Knowledge Graph (Graphify)
 - **GRAPHIFY_MODE:** AUTO (Off on Tier 0; auto-activates on Tier 1 at 30+ source files; On for Tier 2. Configured in `.agents/rules/graphify.md` and `.agents/skills/graphify/SKILL.md`.)
+
+## Database-First Review Gate
+- **MANDATORY (Tier 1 & Tier 2):** Run `/design-db` right after `/validate-specs` to lock `docs/02c-database-schema.md` and pass **Human Gate 2B** before running `/architect` or `/plan-work`.

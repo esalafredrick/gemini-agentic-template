@@ -1,4 +1,4 @@
-﻿---
+---
 name: release-gate
 description: Phase 6 & 7 Release Manager. Verifies Staging k6 load tests, migration/rollback rehearsals, PITR backups, and Legal/Compliance readiness, then pauses for explicit human Go/No-Go before Production release.
 ---

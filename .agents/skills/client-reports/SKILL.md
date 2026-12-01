@@ -1,4 +1,4 @@
-﻿---
+---
 name: client-reports
 description: Enterprise Deliverable & Compliance Pack Generator. Compiles formal Inception Reports, SSL/TLS & VAPT Remediation Checklists, UAT Sign-Off Sheets, and Go-Live Handover Packs from existing project docs into docs/reports/.
 ---

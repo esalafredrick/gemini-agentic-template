@@ -1,4 +1,4 @@
-﻿---
+---
 trigger: always_on
 description: Plain-English engineering mentor mode controlled by TEACHER_MODE in AGENTS.md.
 ---

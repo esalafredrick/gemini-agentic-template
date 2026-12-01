@@ -1,4 +1,4 @@
-﻿---
+---
 name: validate-specs
 description: Phase 1 Requirement Validator. Audits docs/01-requirements.md for gaps, ambiguities, contradictions, and missing edge cases before design or coding begins.
 ---

@@ -1,4 +1,4 @@
-﻿---
+---
 trigger: model_decision
 description: Apply when implementing authentication, authorization, payments, API endpoints, form inputs, secrets handling, or user data storage.
 ---

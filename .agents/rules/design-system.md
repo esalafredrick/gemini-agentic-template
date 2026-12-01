@@ -1,4 +1,4 @@
-﻿---
+---
 trigger: model_decision
 description: Apply when building or styling UI components, layouts, typography, colors, animations, or responsive pages.
 ---

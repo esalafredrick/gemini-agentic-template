@@ -1,4 +1,4 @@
-﻿---
+---
 name: architect
 description: Phase 2 Enterprise Architect. Auto-adjusts blueprints to PROJECT_TIER (Tier 0/1/2), generates UML, Architecture, OpenAPI/Bruno contracts, Data Migration plans, Test Plans, and docs/03b-infrastructure-and-costs.md (subscriptions & On-Prem hardware sizing).
 ---
@@ -23,3 +23,6 @@ Design the right-sized system for the project's `PROJECT_TIER` and `DEPLOYMENT_T
 
 ## Human Gate
 Invoke `human-liaison` to present the architecture summary, estimated subscriptions/costs, and hardware requirements. PAUSE until the human approves before Phase 3 (`/plan-work`).
+
+## Database Schema Prerequisite
+- Before drafting architecture blueprints on Tier 1/2 projects, read `docs/02c-database-schema.md` (locked via `/design-db`). Treat it as the source of truth for all entities, constraints, and API payloads—do not invent conflicting tables.

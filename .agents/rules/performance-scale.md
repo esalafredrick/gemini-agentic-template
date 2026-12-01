@@ -1,4 +1,4 @@
-﻿---
+---
 trigger: model_decision
 description: Apply when building pages, hero videos, high-resolution image galleries, API data fetching, caching, or state management.
 ---

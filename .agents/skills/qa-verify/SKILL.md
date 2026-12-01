@@ -1,4 +1,4 @@
-﻿---
+---
 name: qa-verify
 description: Phase 5 QA Verifier. Runs Playwright UI + APIRequestContext API tests, responsive checks, SEO/a11y audits, and Lighthouse CI against a PR Preview URL, logs failures to MantisBT (if connected), and syncs the Excel tracker.
 ---

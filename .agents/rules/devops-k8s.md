@@ -1,4 +1,4 @@
-﻿---
+---
 trigger: model_decision
 description: Apply ONLY on projects using Docker, Kubernetes, microservices, Terraform/IaC, Helm, or cloud infrastructure automation.
 ---

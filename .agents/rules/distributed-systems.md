@@ -1,4 +1,4 @@
-﻿---
+---
 trigger: model_decision
 description: Apply when designing or coding distributed services, API gateways, message queues, caching layers, high-concurrency databases, or multi-service workflows.
 ---

@@ -1,4 +1,4 @@
-﻿---
+---
 name: triage
 description: Post-Launch Incident & Bug Triage. Pulls bug details from MantisBT (if given a ticket ID), reproduces with a failing test first, routes hotfix vs. rollback safely, and updates MantisBT + Excel tracker.
 ---

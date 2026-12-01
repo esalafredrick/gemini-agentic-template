@@ -1,4 +1,4 @@
-﻿---
+---
 name: code-reviewer
 description: Independent, read-only Senior Code Reviewer. Audits git diffs against AGENTS.md, security, performance, database migration rules, and Work Package acceptance criteria.
 ---
