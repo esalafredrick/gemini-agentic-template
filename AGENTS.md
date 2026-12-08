@@ -48,5 +48,5 @@
 ## Database-First Review Gate
 - **MANDATORY (Tier 1 & Tier 2):** Run `/design-db` right after `/validate-specs` to lock `docs/02c-database-schema.md` and pass **Human Gate 2B** before running `/architect` or `/plan-work`.
 
-## UI/UX Source of Truth (OpenPencil)
-- **Bidirectional Design Canvas:** Use **OpenPencil** (`docs/design/*.op`) via MCP / `op` CLI during `/design-system` (Gate 3). Generate boilerplate screens from locked specs, let the user edit visually in OpenPencil, then ingest finalized `.op` tokens/layouts into `docs/02b-design-system.md` and `DESIGN.md`.`n
+## UI/UX Source of Truth (OpenPencil Web)
+- **Bidirectional Design Canvas:** Use **OpenPencil Web** (`https://cloud.openpencil.dev` via Remote MCP + `docs/design/*.fig` snapshots) during `/design-system` (Gate 3). Generate boilerplate screens from locked specs, let the user edit visually in the browser, then ingest finalized tokens/layouts into `docs/02b-design-system.md` and `DESIGN.md`.`n
