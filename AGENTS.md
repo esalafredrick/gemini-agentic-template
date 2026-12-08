@@ -48,5 +48,5 @@
 ## Database-First Review Gate
 - **MANDATORY (Tier 1 & Tier 2):** Run `/design-db` right after `/validate-specs` to lock `docs/02c-database-schema.md` and pass **Human Gate 2B** before running `/architect` or `/plan-work`.
 
-## UI/UX Source of Truth (OpenPencil Web)
-- **Bidirectional Design Canvas:** Use **OpenPencil Web** (`https://cloud.openpencil.dev` via Remote MCP + `docs/design/*.fig` snapshots) during `/design-system` (Gate 3). Generate boilerplate screens from locked specs, let the user edit visually in the browser, then ingest finalized tokens/layouts into `docs/02b-design-system.md` and `DESIGN.md`.`n
+## UI/UX Source of Truth (Google Stitch)
+- **Visual Design Canvas:** Use **Google Stitch** (read via Stitch MCP) as the UI/UX source of truth during `/design-system` (Gate 3). The user designs and edits screens in the Stitch web app; Antigravity ingests finalized screens into `docs/02b-design-system.md` and `DESIGN.md`.`n
